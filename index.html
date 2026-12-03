@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>For Ky ♡</title>
+<style>
+:root{--pink:#f7b8ca;--deep:#a94f70;--paper:#fffafc;--ink:#59434c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff0f5,#fce3ec 55%,#fff8fb);display:grid;place-items:center;padding:28px 16px}
+.wrap{width:min(720px,100%);text-align:center}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#b66d87}
+h1{font-size:clamp(38px,8vw,64px);font-weight:400;margin:12px 0 8px;color:var(--deep)}.heart{font-size:24px;color:#d982a0}
+.card{margin:26px auto 18px;text-align:left;background:rgba(255,250,252,.94);padding:clamp(24px,6vw,48px);border:1px solid #f5d6e1;border-radius:22px;box-shadow:0 18px 55px #a94f7017;line-height:1.85;font-size:17px}
+.card h2{text-align:center;font-weight:400;color:var(--deep);font-size:25px;margin:0 0 22px}.card p{margin:0 0 16px}.sign{margin-top:24px;color:var(--deep);font-style:italic}
+button{border:0;border-radius:999px;padding:14px 23px;background:#c96f91;color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 20px #c96f9133}button:hover{background:#b85e80}
+.hidden{display:none;margin:20px auto 0;max-width:520px;padding:20px;background:#fffafc;border-radius:16px;border:1px solid #f5d6e1;line-height:1.7}
+.photos{margin:30px auto 12px}.photos h3{font-weight:400;color:var(--deep)}.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.photo-slot{min-height:150px;border:2px dashed #e8afc3;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#fff9fb;color:#b66d87;font:13px Arial,sans-serif;position:relative}.photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.footer{font:12px Arial,sans-serif;color:#ad8192;margin-top:28px}
+@media(max-width:440px){.photo-grid{grid-template-columns:1fr}.photo-slot{min-height:190px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">a little something, made with love</div>
+<div class="heart">♡</div>
+<h1>For Ky</h1>
+<div class="card">
+<h2>My dearest Ky,</h2>
+<p>I just want you to know how grateful I am that you're part of my life. Even the simplest moments become special because I get to share them with you.</p>
+<p>I may not always find the perfect words, and I know I still have a lot to learn, but I want to keep choosing you with patience, honesty, and care. You never have to pretend that everything is okay around me. I want us to be able to talk, understand each other, and grow together.</p>
+<p>Thank you for the memories we've made, the little things you do, and for being you. I hope I can keep giving you reasons to feel appreciated and loved, not just through words but through the way I treat you every day.</p>
+<p>No matter how ordinary a day may seem, I'm happy that you're in it. Here's to more memories, more laughter, and more moments together.</p>
+<div class="sign">With all my love,<br>Manav ♡</div>
+</div>
+<button id="reveal" type="button">One more thing ♡</button>
+<div class="hidden" id="extra">You are special to me, Ky. I'm thankful for you, and I hope this little page reminds you of that whenever you visit. ♡</div>
+<section class="photos">
+<h3>Our little memories ♡</h3>
+<div class="photo-grid">
+<label class="photo-slot">Tap to add a photo<input type="file" accept="image/*"></label>
+<label class="photo-slot">Tap to add a photo<input type="file" accept="image/*"></label>
+</div>
+</section>
+<div class="footer">made especially for you · 2026</div>
+</main>
+<script>
+document.getElementById('reveal').addEventListener('click',()=>{const box=document.getElementById('extra');box.style.display=box.style.display==='block'?'none':'block'});
+document.querySelectorAll('.photo-slot input').forEach(input=>input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;const url=URL.createObjectURL(file);let img=input.parentElement.querySelector('img');if(!img){img=document.createElement('img');input.parentElement.appendChild(img)}img.src=url}));
+</script>
+</body>
+</html>
