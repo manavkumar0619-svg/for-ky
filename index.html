@@ -13,32 +13,12 @@ body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color
 .eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#b66d87}
 h1{font-size:clamp(38px,8vw,64px);font-weight:400;margin:12px 0 8px;color:var(--deep)}
 .heart{font-size:24px;color:#d982a0}
-.photo-layout{display:grid;grid-template-columns:150px minmax(0,620px) 150px;grid-template-rows:auto auto;gap:18px;align-items:center;justify-content:center;margin:28px auto 18px}
+.photo-layout{display:grid;grid-template-columns:minmax(0,620px);justify-content:center;margin:28px auto 18px}
 .letter{grid-column:2;grid-row:1 / span 2;text-align:left;background:rgba(255,250,252,.96);padding:clamp(24px,5vw,48px);border:1px solid #f5d6e1;border-radius:22px;box-shadow:0 18px 55px #a94f7017;line-height:1.85;font-size:17px}
 .letter h2{text-align:center;font-weight:400;color:var(--deep);font-size:25px;margin:0 0 22px}
 .letter p{margin:0 0 16px}
 .sign{margin-top:24px;color:var(--deep);font-style:italic}
-.photo-slot{position:relative;min-height:170px;border:2px dashed #e8afc3;border-radius:18px;overflow:hidden;background:#fff9fb;color:#b66d87;display:grid;place-items:center;padding:12px;font:13px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px #a94f7010}
-.photo-slot:nth-of-type(2){grid-column:1;grid-row:1}
-.photo-slot:nth-of-type(3){grid-column:3;grid-row:1}
-.photo-slot:nth-of-type(4){grid-column:1;grid-row:2}
-.photo-slot:nth-of-type(5){grid-column:3;grid-row:2}
-.photo-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo-slot span{pointer-events:none;z-index:1;background:#fffaf0cc;padding:7px 10px;border-radius:12px}
-button{border:0;border-radius:999px;padding:14px 23px;background:#c96f91;color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 20px #c96f9133}
-.hidden{display:none;margin:20px auto 0;max-width:520px;padding:20px;background:#fffafc;border-radius:16px;border:1px solid #f5d6e1;line-height:1.7}
-.hint{font:12px Arial,sans-serif;color:#a8798c;margin:12px auto 0;max-width:600px;line-height:1.5}
-.footer{font:12px Arial,sans-serif;color:#ad8192;margin-top:28px}
-@media(max-width:650px){
- .photo-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .letter{grid-column:1 / -1;grid-row:2}
- .photo-slot:nth-of-type(2){grid-column:1;grid-row:1}
- .photo-slot:nth-of-type(3){grid-column:2;grid-row:1}
- .photo-slot:nth-of-type(4){grid-column:1;grid-row:3}
- .photo-slot:nth-of-type(5){grid-column:2;grid-row:3}
- .photo-slot{min-height:140px}
-}
+
 </style>
 </head>
 <body>
@@ -47,8 +27,6 @@ button{border:0;border-radius:999px;padding:14px 23px;background:#c96f91;color:w
 <div class="heart">♡</div>
 <h1>For Ky</h1>
 <div class="photo-layout">
-<label class="photo-slot"><span>♡ Add a photo</span><input type="file" accept="image/*" aria-label="Add first photo"></label>
-<label class="photo-slot"><span>♡ Add a photo</span><input type="file" accept="image/*" aria-label="Add second photo"></label>
 <article class="letter">
 <h2>My dearest Ky,</h2>
 <p>I just want you to know how grateful I am that you're part of my life. Even the simplest moments become special because I get to share them with you.</p>
@@ -57,22 +35,11 @@ button{border:0;border-radius:999px;padding:14px 23px;background:#c96f91;color:w
 <p>No matter how ordinary a day may seem, I'm happy that you're in it. Here's to more memories, more laughter, and more moments together.</p>
 <div class="sign">With all my love,<br>Navie ♡</div>
 </article>
-<label class="photo-slot"><span>♡ Add a photo</span><input type="file" accept="image/*" aria-label="Add third photo"></label>
-<label class="photo-slot"><span>♡ Add a photo</span><input type="file" accept="image/*" aria-label="Add fourth photo"></label>
 </div>
 <button id="reveal" type="button">One more thing ♡</button>
 <div class="hidden" id="extra">You are special to me, Ky. I'm thankful for you, and I hope this little page reminds you of that whenever you visit. ♡</div>
-<p class="hint">Choose photos from your device to preview them around the letter. To make the photos visible to Ky on the public website, the image files also need to be uploaded to the website.</p>
 <div class="footer">made especially for you · 2026</div>
 </main>
-<script>
-document.getElementById('reveal').addEventListener('click',()=>{const box=document.getElementById('extra');box.style.display=box.style.display==='block'?'none':'block'});
-document.querySelectorAll('.photo-slot input').forEach(input=>input.addEventListener('change',()=>{
- const file=input.files&&input.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{const slot=input.parentElement;let img=slot.querySelector('img');if(!img){img=document.createElement('img');slot.appendChild(img)}img.src=reader.result;const span=slot.querySelector('span');if(span)span.style.display='none'};
- reader.readAsDataURL(file);
-}));
-</script>
+
 </body>
 </html>
