@@ -14,8 +14,7 @@ h1{font-size:clamp(38px,8vw,64px);font-weight:400;margin:12px 0 8px;color:var(--
 .card h2{text-align:center;font-weight:400;color:var(--deep);font-size:25px;margin:0 0 22px}.card p{margin:0 0 16px}.sign{margin-top:24px;color:var(--deep);font-style:italic}
 button{border:0;border-radius:999px;padding:14px 23px;background:#c96f91;color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 20px #c96f9133}button:hover{background:#b85e80}
 .hidden{display:none;margin:20px auto 0;max-width:520px;padding:20px;background:#fffafc;border-radius:16px;border:1px solid #f5d6e1;line-height:1.7}
-.photos{margin:30px auto 12px}.photos h3{font-weight:400;color:var(--deep)}.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.photo-slot{min-height:150px;border:2px dashed #e8afc3;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#fff9fb;color:#b66d87;font:13px Arial,sans-serif;position:relative}.photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.footer{font:12px Arial,sans-serif;color:#ad8192;margin-top:28px}
-@media(max-width:440px){.photo-grid{grid-template-columns:1fr}.photo-slot{min-height:190px}}
+.footer{font:12px Arial,sans-serif;color:#ad8192;margin-top:28px}
 </style>
 </head>
 <body>
@@ -33,18 +32,10 @@ button{border:0;border-radius:999px;padding:14px 23px;background:#c96f91;color:w
 </div>
 <button id="reveal" type="button">One more thing ♡</button>
 <div class="hidden" id="extra">You are special to me, Ky. I'm thankful for you, and I hope this little page reminds you of that whenever you visit. ♡</div>
-<section class="photos">
-<h3>Our little memories ♡</h3>
-<div class="photo-grid">
-<label class="photo-slot">Tap to add a photo<input type="file" accept="image/*"></label>
-<label class="photo-slot">Tap to add a photo<input type="file" accept="image/*"></label>
-</div>
-</section>
 <div class="footer">made especially for you · 2026</div>
 </main>
 <script>
 document.getElementById('reveal').addEventListener('click',()=>{const box=document.getElementById('extra');box.style.display=box.style.display==='block'?'none':'block'});
-document.querySelectorAll('.photo-slot input').forEach(input=>input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;const url=URL.createObjectURL(file);let img=input.parentElement.querySelector('img');if(!img){img=document.createElement('img');input.parentElement.appendChild(img)}img.src=url}));
 </script>
 </body>
 </html>
